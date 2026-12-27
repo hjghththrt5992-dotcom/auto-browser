@@ -14,10 +14,11 @@ Thank you for your interest in contributing to auto-browser! This document provi
    ```bash
    npm install
    ```
-4. **Set up your environment**:
+4. **Use a separate configuration directory for testing** in your current shell
    ```bash
-   cp global-fields.example.json global-fields.json
-   # Edit global-fields.json with your test data
+   export AUTO_BROWSER_CONFIG_DIR="$(mktemp -d)"
+   cp global-fields.example.json "$AUTO_BROWSER_CONFIG_DIR/global-fields.json"
+   # Edit the copy with your test data
    ```
    If you use `$env{...}` variables or the `quiz` instruction (`GEMINI_API_KEY`), export them in your shell or configure a local `.env` file.
 
@@ -58,7 +59,7 @@ auto-browser generate
 ### Linting
 
 ```bash
-# Run eslint (via posttest)
+# Run tests and ESLint (via posttest)
 npm test
 
 # Auto-fix issues

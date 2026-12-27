@@ -52,6 +52,25 @@ auto-browser browse --dryRun
 auto-browser list
 ```
 
+## Configuration files
+
+`auto-browser generate` saves tasks in `webpages/` and shared `cleverfill`
+fields in `global-fields.json` under your personal configuration directory.
+npm updates leave these files in place. `list` and `browse` use the same
+directory, regardless of where you run them.
+
+The default is `~/.config/auto-browser` on Linux and macOS or
+`%LOCALAPPDATA%\auto-browser` on Windows. If you set `XDG_CONFIG_HOME`,
+oclif uses `$XDG_CONFIG_HOME/auto-browser`. Set `AUTO_BROWSER_CONFIG_DIR`
+to an absolute path to choose a different directory.
+
+**Upgrading from an older version?** Before updating, copy your `webpages/`
+directory and any `global-fields.json` from the old installation into your
+configuration directory. For a global npm install, the old location is
+`$(npm root -g)/auto-browser`. Keep any existing files at the destination
+and review conflicts before replacing them. After updating, run
+`auto-browser list` and `auto-browser browse --dryRun` to check your tasks.
+
 ## Configuration Example
 
 ```json
@@ -182,6 +201,7 @@ USAGE
 - [Features](#features)
 - [Usage](#usage)
   - [Quick Start](#quick-start)
+  - [Configuration files](#configuration-files)
   - [Configuration Example](#configuration-example)
   - [Available Variables](#available-variables)
   - [Environment Variables](#environment-variables)

@@ -5,9 +5,6 @@ import {input, confirm} from '@inquirer/prompts'
 import sandman from '../utils/sandman.js'
 import asyncForEach from '../utils/async-foreach.js'
 import {getCheckedState} from '../utils/checkbox.js'
-import {URL} from 'url'
-const __filename = new URL('', import.meta.url).pathname
-const __dirname = new URL('.', import.meta.url).pathname
 
 /**
  * Fill form fields based on
@@ -16,12 +13,12 @@ class FillCleverlyInstruction {
   /**
    * Instantiate this class
    *
-   * @param {Object} logger an instance of a class with methods: log, warn, error
+   * @param {Object} command the oclif command providing the config directory and logging
    */
-  constructor(logger) {
-    this.logger = logger
+  constructor(command) {
+    this.logger = command
     this.globalFields = []
-    this.globalFieldsFile = path.join(__dirname, '../../global-fields.json')
+    this.globalFieldsFile = path.join(command.config.configDir, 'global-fields.json')
     if (fs.existsSync(this.globalFieldsFile)) {
       this.globalFields = JSON.parse(
         fs.readFileSync(this.globalFieldsFile, 'utf8'),
@@ -55,7 +52,8 @@ class FillCleverlyInstruction {
       }
       this.globalFields.push(field)
       addNew = await confirm({message: 'Add another field to the global config?'})
-      fs.writeFileSync(this.globalFieldsFile, JSON.stringify(this.globalFields))
+      fs.mkdirSync(path.dirname(this.globalFieldsFile), {recursive: true, mode: 0o700})
+      fs.writeFileSync(this.globalFieldsFile, JSON.stringify(this.globalFields), {mode: 0o600})
     }
 
     return []

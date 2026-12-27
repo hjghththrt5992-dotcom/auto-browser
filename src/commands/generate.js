@@ -1,13 +1,8 @@
 import {Command, Flags} from '@oclif/core'
 import {select, input, confirm} from '@inquirer/prompts'
-import fs from 'fs'
-import path from 'path'
 import extractHostname from '../utils/extract-hostname.js'
+import {saveWebpage} from '../utils/webpages.js'
 import instructions from '../instructions/index.js'
-import crypto from 'crypto'
-import {URL} from 'url'
-const __filename = new URL('', import.meta.url).pathname
-const __dirname = new URL('.', import.meta.url).pathname
 
 class GenerateCommand extends Command {
   async run() {
@@ -53,20 +48,7 @@ class GenerateCommand extends Command {
     //   end: 'end',
     // })
 
-    let target = path.join(__dirname, '../../webpages', extractHostname(url) + '.json')
-    // just to be sure not to end in an endless loop in worst case
-    // I hope there will never even a second attempt be necessary
-    let attempts = 0
-    while (fs.existsSync(target) && attempts < 10) {
-      target = path.join(
-        __dirname,
-        '../../webpages',
-        extractHostname(url) + '-' + crypto.randomBytes(10).toString('hex') + '.json',
-      )
-      attempts += 1
-    }
-
-    fs.writeFileSync(target, JSON.stringify(site), 'utf8')
+    const target = saveWebpage(this.config.configDir, extractHostname(url), site)
     if (flags.debug) {
       this.log(`Wrote file ${target}`)
     }
@@ -84,7 +66,7 @@ class GenerateCommand extends Command {
     })
     let instruction = {}
     if (Object.prototype.hasOwnProperty.call(instructions, instructionChoice)) {
-      let instructor = new instructions[instructionChoice]()
+      let instructor = new instructions[instructionChoice](this)
       instruction = {}
       instruction[instructionChoice] = await instructor.createInteractively()
     } else {

@@ -42,7 +42,8 @@ class SomeInstruction {
 
 #### 2. Configuration Format (JSON-based)
 
-Webpage configurations are stored in `webpages/` as JSON files:
+Resolve user files from the running command's `this.config.configDir`.
+Use `src/utils/webpages.js` to locate JSON tasks in its `webpages/` subdirectory.
 
 ```json
 {
@@ -58,7 +59,8 @@ Webpage configurations are stored in `webpages/` as JSON files:
 
 #### 3. Global Fields Pattern
 
-The `cleverfill` instruction uses `global-fields.json` for form auto-completion:
+Both `generate` and `browse` pass the command to each instruction so
+`cleverfill` can use `global-fields.json` in the same configuration directory.
 
 ```json
 [
